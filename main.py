@@ -146,10 +146,13 @@ if args.daemon:
 
             gc_counter += 1
             if gc_counter >= gc_collect_interval:
-                acid, ip = srun.srun_config()
-                srun.srun_acid = acid
-                srun.srun_ip = ip
-                logger.info(f"动态配置获取成功。Srun ACID: {srun.srun_acid}, Srun IP: {srun.srun_ip}")
+                try:
+                    acid, ip = srun.srun_config()
+                    srun.srun_acid = acid
+                    srun.srun_ip = ip
+                    logger.info(f"动态配置获取成功。Srun ACID: {srun.srun_acid}, Srun IP: {srun.srun_ip}")
+                except Exception as e:
+                    logger.error(f"动态配置更新失败，本轮跳过并继续循环: {str(e)}")
                 gc.collect()
                 gc_counter = 0
             time.sleep(interval)
