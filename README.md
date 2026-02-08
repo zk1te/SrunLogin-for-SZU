@@ -117,10 +117,12 @@ Some problems may occur during the use of the program, and the following are som
         - The username or password is incorrect.
         - The ACID auto detection is failed, restart the program. (If problem still exists, you can start an issue in the GitHub.)
         - The server has changed the login encryption method. (This is not a problem, you can start an issue in the GitHub.)
+        - Connection error like `WinError 10051` when accessing `net.szu.edu.cn`.
     - Solution:
         - Check if the username and password are correct.
         - You can try to verify the ACID is the same as the one you see on your browser.
         - If the server has changed the login encryption method, there is no way to solve it unless you can find the new encryption method or wait for me to update the program.
+        - `WinError 10051` means your OS cannot route packets to the target network currently (gateway/route/VPN/proxy/network adapter issue). It happens before Srun API returns any business result. Check NIC status, default route (`route print`), VPN/proxy settings, and whether `net.szu.edu.cn:443` is reachable first.
 
 ## ACID
 **Now the program has ability to automatically detect the `ACID` value. So you don't need to worry about it now. This section is only for debugging.**

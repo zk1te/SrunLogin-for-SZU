@@ -83,8 +83,13 @@ class SrunLogin:
         )
         logger.info(f"DNS 初始化完成")
         # 解析动态配置
-        self.srun_acid, self.srun_ip = self.srun_config()
-        logger.info(f"动态配置获取成功。Srun ACID: {self.srun_acid}, Srun IP: {self.srun_ip}")
+        self.srun_acid: str = ""
+        self.srun_ip: str = ""
+        try:
+            self.srun_acid, self.srun_ip = self.srun_config()
+            logger.info(f"动态配置获取成功。Srun ACID: {self.srun_acid}, Srun IP: {self.srun_ip}")
+        except Exception as e:
+            logger.error(f"初始化时动态配置获取失败，将在后续重试: {str(e)}")
     def login(self, username: str, password: str, lan: bool = False) -> Tuple[bool, str]:
         """
         登录 Srun
